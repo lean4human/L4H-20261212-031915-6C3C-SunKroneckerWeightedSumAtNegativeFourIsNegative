@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The assumption includes the cutoff one. A nonintegral cutoff selects the same indices as its floor.",
+      "clause": "real-cutoff",
+      "conclusion": "Each real cutoff that satisfies the bound must have a strictly negative sum for the fixed discriminant.",
+      "definitions": "The variable is a real upper cutoff acting on a finite set of positive integer indices.",
+      "dependencies": "The real order and the natural floor of a real cutoff are supplied by the Mathlib import.",
+      "hypotheses": "The source lower bound is one, inclusive. Lean places the same non-strict bound in the antecedent.",
+      "nonvacuity": "The real number one satisfies the lower bound and makes the finite sum include its first term.",
+      "quantifiers": "The source says every real cutoff from one onward. Lean binds a single arbitrary real cutoff universally.",
+      "scope_and_credit": "Sun gives this lower bound for the first three inequalities in Conjecture One dot Three. The frozen claim is the first inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the index one the factorization is empty. Its count is zero and the integer power is negative one.",
+      "clause": "prime-factors-with-multiplicity",
+      "conclusion": "The base is the integer negative one, with exponent the index minus its prime factor count, as in Sun’s definition.",
+      "definitions": "The arithmetic function cardFactors counts the entries of the prime factorization with multiplicities.",
+      "dependencies": "This clause uses Mathlib prime factor counting and integer powers with natural exponents.",
+      "hypotheses": "Membership in the interval beginning at one ensures that every integer index passed to cardFactors is positive.",
+      "nonvacuity": "Every prime factor is at least two, giving a bound of the index on the factor count. Natural subtraction therefore yields the stated exponent.",
+      "quantifiers": "Prime factor counting is applied to each positive integer index in the bounded sum.",
+      "scope_and_credit": "Sun defines the prime factor count with multiplicity in the abstract and in the opening discussion before Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integral cutoff includes that endpoint. A fractional cutoff adds no term beyond its integer floor.",
+      "clause": "finite-sum",
+      "conclusion": "The resulting integer finite sum is the quantity whose strict negativity Sun conjectures.",
+      "definitions": "The inclusive natural interval through the natural floor enumerates exactly the source indices. Each summand multiplies the signed power by the character value.",
+      "dependencies": "The interval, floor and finite sum come from Mathlib. The fixed-discriminant character is evaluated by the remainder branches in the target.",
+      "hypotheses": "The cutoff is at least one and the index is a positive integer bounded above by the cutoff.",
+      "nonvacuity": "The natural floor is at least one on this domain, so the interval includes the first index at every admissible cutoff.",
+      "quantifiers": "For each real cutoff in the source domain, there is one term for each integer from one through that cutoff.",
+      "scope_and_credit": "Sun defines the weighted sum for a class of discriminants on page nine and explicitly singles out negative four in his first inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index lies in residue one and has weight one. Both even residues, including the first even index, have weight zero.",
+      "clause": "kronecker-character",
+      "conclusion": "The two tested residues produce the signed values and the remaining two residues contribute zero, matching the specified weight.",
+      "definitions": "With numerator negative four, the Kronecker symbol is the real character modulo four. Its values are one on residue one, negative one on residue three, and zero on even indices.",
+      "dependencies": "Lean computes the natural remainder modulo four and selects an integer value directly. The residue description is the standard evaluation of the specialized Kronecker symbol.",
+      "hypotheses": "The numerator is fixed at negative four and the denominator is a positive integer in the summation interval.",
+      "nonvacuity": "The branch for residue one contributes at the first index for every admissible cutoff. The other branches can occur at larger cutoffs.",
+      "quantifiers": "The residue rule is evaluated for each positive integer index of the source sum.",
+      "scope_and_credit": "Sun names the Kronecker symbol in the definition. The manuscript expands its standard values for the numerator used by the first inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff one the only term is negative one, so the strict comparison has a valid boundary instance.",
+      "clause": "strict-negativity",
+      "conclusion": "Lean requires a strict comparison of the entire sum with zero in the less-than direction.",
+      "definitions": "The expression immediately before the comparison is the integer sum of the weighted signed powers.",
+      "dependencies": "The comparison uses the integer order in Mathlib. The target states the sign claim without requiring a theorem about its validity.",
+      "hypotheses": "Sun’s first inequality has only the real cutoff bound after fixing the discriminant to negative four.",
+      "nonvacuity": "All real cutoffs at least one are included, and the sign is a substantive condition on the values of the sum.",
+      "quantifiers": "The sign assertion applies to the sum at every real cutoff meeting the source lower bound.",
+      "scope_and_credit": "The first inequality in Sun’s Conjecture One dot Three is an independently stated sign claim for negative four, proposed on the basis of computation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab8c445aacf1ffc48d01a74a8d02227b298b8b22201253d5b4f413953ad045b2",
+  "repository": "lean4human/L4H-20261212-031915-6C3C-SunKroneckerWeightedSumAtNegativeFourIsNegative",
+  "reviewer_operation": "site-review-phvjSQWvXUEfGoVvrult3bV2TVEJ-kDMuk2O5uvo7II",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sun’s definition and first inequality on page nine determine the entire frozen claim. The anchors cover the real cutoff and its inclusive lower bound, prime factor multiplicity, the finite interval and summand, the specialized Kronecker weight, and the strict sign of the sum. The other displayed discriminants have their own independently stated inequalities. The sentence preceding the conjecture says it is based on Sun’s computation and the cited version gives no verified range for this particular inequality.",
+  "source_digest": "f36736f9f8d997045e241ad51cf464a85b85711336b589eb816260c6d2cfe997",
+  "target_id": "proposition"
+}
