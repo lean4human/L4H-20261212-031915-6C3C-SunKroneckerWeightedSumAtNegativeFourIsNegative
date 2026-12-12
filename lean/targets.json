@@ -24,6 +24,30 @@
           "value": "这个特例等价于问，用模四的实狄利克雷特征加权后，刘维尔函数的部分和是否在每个不小于一的实数截点处都严格为正。"
         }
       },
+      "review": {
+        "boundary_cases": "At cutoff one, the single term equals negative one. Integral endpoints are included and fractional cutoffs stop at their natural floor. Even indices have zero weight.",
+        "correspondence": {
+          "conclusion": "The weight for negative four is used throughout the sum, which must be strictly negative at each admissible cutoff.",
+          "correspondence": "The natural floor gives precisely the upper endpoint for the finite interval. The factor count is bounded by the index, so the natural subtraction encodes the source exponent.",
+          "definitions": "The factor count includes multiplicities. For negative four the Kronecker weight is one and negative one on residues one and three respectively and vanishes at even indices.",
+          "hypotheses": "The real cutoff is at least one. Summation indices are positive integers at most that cutoff.",
+          "reviewer": "site-review-phvjSQWvXUEfGoVvrult3bV2TVEJ-kDMuk2O5uvo7II",
+          "scope": "The target is the complete negative-four subquestion explicitly stated by Sun. The other discriminants in his display give separate sign claims.",
+          "source_statement": "The source is page nine of the thirteenth arXiv version of On a pair of zeta functions, Conjecture One dot Three, its weight definition and first strict inequality."
+        },
+        "dependencies": "The target imports Mathlib for the real floor, finite summation, prime factor counting, integer powers and order. The character evaluation uses explicit remainder cases.",
+        "domains": "The cutoffs are real, the summation indices and power exponents are natural, and the summands and their signed sum are integers.",
+        "evidence": {
+          "audit_sha256": "5be7a76ef727aa6c917a5e3fcdc7b8a595e5f0424120f0d88099b778e40018a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab8c445aacf1ffc48d01a74a8d02227b298b8b22201253d5b4f413953ad045b2"
+        },
+        "nonvacuity": "The cutoff domain includes one and all larger reals. The finite interval is always nonempty on this domain, and strict negativity remains a claim about the entire sum.",
+        "preparer": "site-publication-7b90faf8b33cee925ac852eb1b8c04805ddf03f6",
+        "reviewer": "site-review-phvjSQWvXUEfGoVvrult3bV2TVEJ-kDMuk2O5uvo7II",
+        "source_sha256": "f36736f9f8d997045e241ad51cf464a85b85711336b589eb816260c6d2cfe997",
+        "target_digest": "7692a1ada7290f5ebc6ca2350e027adaf962903e5e0e07eea9cb2ea1e67c7442"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "7b90faf8b33cee925ac852eb1b8c04805ddf03f6",
         "sha256": "f36736f9f8d997045e241ad51cf464a85b85711336b589eb816260c6d2cfe997"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7692a1ada7290f5ebc6ca2350e027adaf962903e5e0e07eea9cb2ea1e67c7442"
     }
   }
