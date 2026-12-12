@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real cutoff $x\\ge 1$, define",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (1 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, $\\Omega(n)$ counts the prime factors of $n$ with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factors-with-multiplicity",
+      "lean_fragment": "(-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_{-4}(x)=\\sum_{\\substack{1\\le n\\le x\\\\ n\\in\\mathbb Z}}(-1)^{n-\\Omega(n)}\\left(\\frac{-4}{n}\\right).\n$$",
+      "id": "finite-sum",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x)) (fun n =>\n      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) *\n        (if n % 4 = 1 then (1 : ℤ) else if n % 4 = 3 then -1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factor $\\left(\\frac{-4}{n}\\right)$ is the Kronecker symbol. Its values are\n\n$$\n\\left(\\frac{-4}{n}\\right)=\n\\begin{cases}\n1 & n\\equiv 1\\pmod 4,\\\\\n-1 & n\\equiv 3\\pmod 4,\\\\\n0 & n\\equiv 0\\text{ or }2\\pmod 4.\n\\end{cases}\n$$",
+      "id": "kronecker-character",
+      "lean_fragment": "if n % 4 = 1 then (1 : ℤ) else if n % 4 = 3 then -1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $S_{-4}(x)<0$ for every real $x\\ge 1$?",
+      "id": "strict-negativity",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x)) (fun n =>\n      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) *\n        (if n % 4 = 1 then (1 : ℤ) else if n % 4 = 3 then -1 else 0)) < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b90faf8b33cee925ac852eb1b8c04805ddf03f6",
+  "reading": {
+    "en": {
+      "contribution": "This formal statement records the first sign claim of Sun’s conjecture, with the discriminant fixed at negative four and the cutoff ranging over all real numbers from one onward.",
+      "credit": "Zhi-Wei Sun proposed this inequality on the basis of computation in On a pair of zeta functions. The cited thirteenth version does not specify the computational range for this case.",
+      "motivation": "The conjecture asks about the sign of a sum weighted by the real Dirichlet character modulo four. Its strict negativity is equivalent to strict positivity of the partial sums of the Liouville function with that character at all real cutoffs from one onward.",
+      "statement": "For a real cutoff $x\\ge 1$, define\n\n$$\nS_{-4}(x)=\\sum_{\\substack{1\\le n\\le x\\\\ n\\in\\mathbb Z}}(-1)^{n-\\Omega(n)}\\left(\\frac{-4}{n}\\right).\n$$\n\nIs $S_{-4}(x)<0$ for every real $x\\ge 1$?",
+      "title": "Sun’s strict negativity conjecture for the Kronecker-weighted sum at discriminant negative four"
+    },
+    "zh": {
+      "contribution": "形式化固定判别式为负四，记录孙智伟猜想中的第一条符号断言，覆盖所有不小于一的实数截点。",
+      "credit": "孙智伟在《一对泽塔函数》中根据计算提出这条不等式。所引第十三版没有注明这一项的计算区间。",
+      "motivation": "该猜想研究模四实狄利克雷特征加权和的符号。原加权和在每个不小于一的实数截点都严格为负，等价于同一特征加权的刘维尔函数部分和在这些截点都严格为正。",
+      "statement": "对于实数截点 $x\\ge 1$，定义\n\n$$\nS_{-4}(x)=\\sum_{\\substack{1\\le n\\le x\\\\ n\\in\\mathbb Z}}(-1)^{n-\\Omega(n)}\\left(\\frac{-4}{n}\\right).\n$$\n\n是否对每个实数 $x\\ge 1$ 都有 $S_{-4}(x)<0$？",
+      "title": "孙智伟关于判别式负四的 Kronecker 符号加权和严格为负的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031915-6C3C-SunKroneckerWeightedSumAtNegativeFourIsNegative",
+  "review_scope": {
+    "boundary_cases": "At cutoff one, the single term equals negative one. Integral endpoints are included and fractional cutoffs stop at their natural floor. Even indices have zero weight.",
+    "correspondence": {
+      "conclusion": "The weight for negative four is used throughout the sum, which must be strictly negative at each admissible cutoff.",
+      "correspondence": "The natural floor gives precisely the upper endpoint for the finite interval. The factor count is bounded by the index, so the natural subtraction encodes the source exponent.",
+      "definitions": "The factor count includes multiplicities. For negative four the Kronecker weight is one and negative one on residues one and three respectively and vanishes at even indices.",
+      "hypotheses": "The real cutoff is at least one. Summation indices are positive integers at most that cutoff.",
+      "reviewer": "site-review-phvjSQWvXUEfGoVvrult3bV2TVEJ-kDMuk2O5uvo7II",
+      "scope": "The target is the complete negative-four subquestion explicitly stated by Sun. The other discriminants in his display give separate sign claims.",
+      "source_statement": "The source is page nine of the thirteenth arXiv version of On a pair of zeta functions, Conjecture One dot Three, its weight definition and first strict inequality."
+    },
+    "dependencies": "The target imports Mathlib for the real floor, finite summation, prime factor counting, integer powers and order. The character evaluation uses explicit remainder cases.",
+    "domains": "The cutoffs are real, the summation indices and power exponents are natural, and the summands and their signed sum are integers.",
+    "nonvacuity": "The cutoff domain includes one and all larger reals. The finite interval is always nonempty on this domain, and strict negativity remains a claim about the entire sum.",
+    "preparer": "site-publication-7b90faf8b33cee925ac852eb1b8c04805ddf03f6",
+    "reviewer": "site-review-phvjSQWvXUEfGoVvrult3bV2TVEJ-kDMuk2O5uvo7II",
+    "source_sha256": "f36736f9f8d997045e241ad51cf464a85b85711336b589eb816260c6d2cfe997",
+    "target_digest": "7692a1ada7290f5ebc6ca2350e027adaf962903e5e0e07eea9cb2ea1e67c7442"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page nine, Conjecture One dot Three, the definition of the Kronecker-weighted sum and the first inequality in the first display of sign claims.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed this inequality on the basis of computation. The cited version gives no cutoff for the computation of this case.",
+    "revision": "7b90faf8b33cee925ac852eb1b8c04805ddf03f6",
+    "sha256": "f36736f9f8d997045e241ad51cf464a85b85711336b589eb816260c6d2cfe997"
+  },
+  "source_digest": "f36736f9f8d997045e241ad51cf464a85b85711336b589eb816260c6d2cfe997",
+  "sources": {
+    "README.md": {
+      "sha256": "f36736f9f8d997045e241ad51cf464a85b85711336b589eb816260c6d2cfe997"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (1 : ℝ) ≤ x →\n    Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x)) (fun n =>\n      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) *\n        (if n % 4 = 1 then (1 : ℤ) else if n % 4 = 3 then -1 else 0)) < 0\n",
+    "state": "preparing",
+    "target_digest": "7692a1ada7290f5ebc6ca2350e027adaf962903e5e0e07eea9cb2ea1e67c7442"
+  },
+  "target_id": "proposition"
+}
